@@ -28,7 +28,7 @@ class API(BaseHTTPRequestHandler):
                         status = 503
                         data["error"] = "catalog unavailable"
                 else:
-                    data["item"] = "sketchbook"
+                    data["item"] = "notebook"
                 errors += int(status >= 500)
                 print(json.dumps(dict(data, status=status, route=self.path,
                                       severity="ERROR" if status >= 500 else "INFO")),
