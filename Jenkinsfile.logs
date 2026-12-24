@@ -1,0 +1,15 @@
+pipeline {
+  agent any
+  options { disableConcurrentBuilds() }
+  stages {
+    stage('Deploy ELK') {
+      steps {
+        sh 'docker compose -f logs.yaml config -q'
+        sh 'docker compose -f logs.yaml up -d'
+      }
+    }
+    stage('Exercise services and collect logs') {
+      steps { sh 'bash verify.sh' }
+    }
+  }
+}
